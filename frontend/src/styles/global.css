@@ -1,0 +1,135 @@
+/* Design tokens propios (paleta "Hextech") ----------------------------- */
+:root {
+  --bg: #0a1428;
+  --bg-elevated: #0e1c33;
+  --bg-card: #0b1b30;
+  --bg-card-hover: #10233c;
+  --line: #2a3a52;
+  --line-gold: #4a3f24;
+
+  --gold: #c89b3c;
+  --gold-bright: #e8c874;
+  --parchment: #f0e6d2;
+  --cyan: #0ac8b9;
+  --text-muted: #9aa4b8;
+  --text-body: #cdd3e0;
+  --danger: #c8443c;
+  --danger-bright: #e2685f;
+
+  --font-display: "Cinzel", "Georgia", serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+/* Pisamos las variables de Bootstrap con nuestra paleta, para usar
+   componentes y clases REALES de Bootstrap (btn, card, form-control...)
+   pero conservando la identidad visual "Hextech" en vez del Bootstrap
+   de fábrica (celeste/blanco). */
+[data-bs-theme="dark"] {
+  --bs-body-bg: var(--bg);
+  --bs-body-color: var(--text-body);
+  --bs-border-color: var(--line);
+  --bs-border-color-translucent: var(--line);
+  --bs-secondary-bg: var(--bg-card);
+  --bs-tertiary-bg: var(--bg-elevated);
+
+  --bs-primary: var(--gold);
+  --bs-primary-rgb: 200, 155, 60;
+  --bs-primary-text-emphasis: var(--gold-bright);
+  --bs-primary-bg-subtle: rgba(200, 155, 60, 0.12);
+  --bs-primary-border-subtle: rgba(200, 155, 60, 0.4);
+
+  --bs-danger: var(--danger);
+  --bs-danger-rgb: 200, 68, 60;
+  --bs-danger-text-emphasis: var(--danger-bright);
+  --bs-danger-bg-subtle: rgba(200, 68, 60, 0.12);
+  --bs-danger-border-subtle: rgba(200, 68, 60, 0.4);
+
+  --bs-info: var(--cyan);
+  --bs-info-rgb: 10, 200, 185;
+
+  --bs-link-color: var(--gold-bright);
+  --bs-link-hover-color: var(--parchment);
+  --bs-emphasis-color: var(--parchment);
+}
+
+body {
+  background: radial-gradient(ellipse at top, #101f38 0%, #0a1428 55%, #060d1a 100%) fixed;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  flex: 1;
+  padding: 40px 0 64px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  color: var(--parchment);
+  letter-spacing: 0.02em;
+}
+
+/* Botón dorado "sólido" propio, para las acciones principales.
+   Complementa (no reemplaza) los btn-* de Bootstrap: se usa
+   junto a la clase "btn" de Bootstrap, ej: className="btn btn-gold" */
+.btn-gold {
+  background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+  border-color: var(--gold-bright);
+  color: #101a2c;
+  font-weight: 600;
+}
+
+.btn-gold:hover {
+  filter: brightness(1.08);
+  color: #101a2c;
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.72rem;
+  color: var(--cyan);
+  font-weight: 600;
+}
+
+.divider-gold {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  border: none;
+  opacity: 0.6;
+}
+
+.state-msg {
+  text-align: center;
+  padding: 64px 24px;
+  color: var(--text-muted);
+}
+
+.state-msg h3 {
+  margin-bottom: 8px;
+}
+
+.navbar-brand-mark {
+  color: var(--gold);
+}
+
+.champion-card-hover {
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.champion-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold) !important;
+}
+
+/* El estilo del filtro de roles ahora vive en Champions.css (dropdown) */

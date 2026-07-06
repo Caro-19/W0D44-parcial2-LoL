@@ -1,0 +1,216 @@
+.admin-stats-bar {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.admin-stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px 20px;
+  min-width: 140px;
+}
+
+.admin-stat-value {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--gold-bright);
+  display: block;
+  line-height: 1.1;
+}
+
+.admin-stat-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.admin-search {
+  position: relative;
+  max-width: 280px;
+  flex: 1 1 220px;
+}
+
+.admin-search svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.admin-search input {
+  width: 100%;
+  padding-left: 36px;
+}
+
+.role-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.role-pill {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: 0.78rem;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.role-pill:hover {
+  border-color: var(--gold);
+  color: var(--parchment);
+}
+
+.role-pill.is-active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #101a2c;
+  font-weight: 600;
+}
+
+/* Filas de campeones ------------------------------------------------------ */
+
+.admin-champion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-champion-row {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+.admin-champion-row:hover {
+  border-color: var(--line-gold);
+}
+
+.admin-champion-summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  cursor: pointer;
+  flex-wrap: wrap;
+}
+
+.admin-champion-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid var(--line-gold);
+  flex-shrink: 0;
+  background: var(--bg-elevated);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  color: var(--gold-bright);
+}
+
+.admin-champion-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.admin-champion-name {
+  font-weight: 600;
+  color: var(--parchment);
+  min-width: 120px;
+}
+
+.role-tag {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 3px 10px;
+  border-radius: 20px;
+  border: 1px solid var(--line-gold);
+  color: var(--gold-bright);
+  white-space: nowrap;
+}
+
+.admin-champion-region {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.admin-champion-chevron {
+  margin-left: auto;
+  width: 18px;
+  height: 18px;
+  color: var(--text-muted);
+  transition: transform 0.15s ease;
+  flex-shrink: 0;
+}
+
+.admin-champion-row.is-open .admin-champion-chevron {
+  transform: rotate(180deg);
+}
+
+.admin-champion-details {
+  border-top: 1px solid var(--line);
+  padding: 16px;
+  background: var(--bg-elevated);
+}
+
+.admin-champion-metrics {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.admin-metric {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-body);
+  font-size: 0.9rem;
+}
+
+.admin-metric svg {
+  width: 18px;
+  height: 18px;
+  color: var(--gold);
+}
+
+.admin-champion-detail-actions {
+  display: flex;
+  gap: 10px;
+}
+
+@media (max-width: 575px) {
+  .admin-champion-summary {
+    padding: 10px 12px;
+  }
+  .admin-champion-region {
+    display: none;
+  }
+}

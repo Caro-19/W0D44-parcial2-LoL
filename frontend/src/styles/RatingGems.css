@@ -1,0 +1,23 @@
+.rating-gems {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.gem {
+  color: var(--line);
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.gem-filled {
+  color: var(--cyan);
+}
+
+.is-interactive .gem {
+  cursor: pointer;
+  transition: transform 0.1s ease, color 0.1s ease;
+}
+
+.is-interactive .gem:hover {
+  transform: scale(1.15);
+}

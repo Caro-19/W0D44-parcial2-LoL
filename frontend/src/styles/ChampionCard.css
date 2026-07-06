@@ -1,0 +1,101 @@
+.champion-poster {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--bg-card);
+  isolation: isolate;
+}
+
+.champion-poster-img {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 15%;
+  transition: transform 0.35s ease, filter 0.35s ease;
+  filter: saturate(0.92);
+}
+
+.champion-poster:hover .champion-poster-img {
+  transform: scale(1.06);
+  filter: saturate(1.05);
+}
+
+.champion-poster-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(6, 12, 24, 0.96) 0%,
+    rgba(6, 12, 24, 0.75) 22%,
+    rgba(6, 12, 24, 0) 55%
+  );
+  transition: background 0.25s ease;
+}
+
+.champion-poster:hover .champion-poster-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(6, 12, 24, 0.98) 0%,
+    rgba(10, 20, 40, 0.55) 35%,
+    rgba(6, 12, 24, 0) 65%
+  );
+}
+
+.champion-poster-info {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 14px 16px;
+}
+
+.champion-poster-name {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--parchment);
+  letter-spacing: 0.02em;
+  font-style: italic;
+  text-transform: uppercase;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.champion-poster-difficulty {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.champion-poster:hover .champion-poster-difficulty {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.pip {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(240, 230, 210, 0.35);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4);
+}
+
+.pip-on {
+  background: var(--gold);
+}
+.champion-poster-role-icon {
+  object-fit: contain;
+  border-radius: 3px;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+}

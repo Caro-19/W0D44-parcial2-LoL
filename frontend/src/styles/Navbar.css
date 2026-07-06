@@ -1,0 +1,219 @@
+/* Header superior, negro estilo LoL ------------------------------------- */
+
+.site-header {
+  background: #05070c;
+  border-bottom: 1px solid var(--line-gold);
+}
+
+.site-header .navbar-brand {
+  font-family: var(--font-display);
+  color: var(--parchment);
+  text-decoration: none;
+}
+
+.navbar-brand-mark {
+  color: var(--gold);
+}
+
+.site-header-tagline {
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+}
+
+.site-header .nav-link {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.site-header .nav-link:hover {
+  color: var(--parchment);
+}
+
+.site-header .nav-link.active {
+  color: var(--gold-bright);
+  border-bottom-color: var(--gold);
+}
+
+/* Bottom nav, solo mobile/tablet chico ----------------------------------- */
+
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  background: #05070c;
+  border-top: 1px solid var(--line-gold);
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  justify-content: space-around;
+  align-items: stretch;
+}
+
+.bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex: 1;
+  padding: 6px 2px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.62rem;
+  letter-spacing: 0.02em;
+  border: none;
+  background: none;
+}
+
+.bottom-nav-item svg {
+  width: 22px;
+  height: 22px;
+}
+
+.bottom-nav-item.is-active {
+  color: var(--gold-bright);
+}
+
+/* Deja lugar para que la bottom-nav no tape el contenido en mobile */
+@media (max-width: 991.98px) {
+  body {
+    padding-bottom: 60px;
+  }
+}
+/* Menú de usuario (datos + cerrar sesión) -------------------------------- */
+
+.user-menu {
+  position: relative;
+}
+
+.user-menu-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  background: none;
+  color: var(--text-body);
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.user-menu-trigger-desktop,
+.user-menu-trigger-compact {
+  border-color: var(--line);
+}
+
+.user-menu-trigger-desktop:hover,
+.user-menu-trigger-compact:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--gold);
+}
+
+.user-menu-trigger-bottomNav {
+  flex-direction: column;
+  gap: 2px;
+  color: var(--text-muted);
+  font-size: 0.62rem;
+  letter-spacing: 0.02em;
+  padding: 6px 2px;
+  width: 100%;
+}
+
+.user-menu-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  color: var(--gold-bright);
+  flex-shrink: 0;
+}
+
+.user-menu-trigger-bottomNav .user-menu-avatar {
+  width: 22px;
+  height: 22px;
+  background: none;
+  border: none;
+}
+
+.user-menu-avatar svg {
+  width: 16px;
+  height: 16px;
+}
+
+.user-menu-trigger-bottomNav .user-menu-avatar svg {
+  width: 22px;
+  height: 22px;
+}
+
+.user-menu-name {
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-menu-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  min-width: 200px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--line-gold);
+  border-radius: 10px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
+  padding: 12px;
+  z-index: 40;
+}
+
+.user-menu-bottomNav .user-menu-panel {
+  top: auto;
+  bottom: calc(100% + 10px);
+  right: -8px;
+}
+
+.user-menu-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.85rem;
+  color: var(--parchment);
+}
+
+.user-menu-panel-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-menu-logout {
+  width: 100%;
+  border: 1px solid var(--danger);
+  background: rgba(200, 68, 60, 0.1);
+  color: var(--danger-bright);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background 0.15s ease;
+}
+
+.user-menu-logout:hover {
+  background: rgba(200, 68, 60, 0.22);
+}
